@@ -30,6 +30,9 @@ public class Uso {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @ToString.Exclude
+
+    // poner un join column cambiandole el nombre a la fk es una buena practica
+    //foreignKey = @ForeignKey(name = "fk_lo que sea")
     private Usuario usuario;
 
     @ManyToOne(fetch = FetchType.LAZY)

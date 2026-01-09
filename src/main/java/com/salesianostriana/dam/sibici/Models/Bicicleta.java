@@ -26,12 +26,7 @@ public class Bicicleta {
 
     private Estado estado;
 
-    @OneToMany(
-            mappedBy = "bicicleta",
-            cascade = CascadeType.ALL,
-            orphanRemoval = true)
-    @ToString.Exclude
-    private List<Uso> usos;
+
 
     @ManyToOne(fetch = FetchType.LAZY)
     @ToString.Exclude

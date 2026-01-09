@@ -18,10 +18,10 @@ public class Estacion {
     @Id
     @GeneratedValue
     private Long id;
-    private double numero;
+    private int numero;
     private String nombre;
     private String coordenadas;
-    private double capacidad;
+    private int capacidad;
 
     @OneToMany(
             mappedBy = "estacion",
@@ -31,12 +31,17 @@ public class Estacion {
     @ToString.Exclude
     private List<Bicicleta> bicicletas;
 
-    @OneToMany(
-            mappedBy = "estacion",
-            cascade = CascadeType.ALL,
-            orphanRemoval = true)
-    @ToString.Exclude
-    private List<Uso> usos;
+
+    //metodis de utilidad
+
+    public void addBicicleta(Bicicleta bicicleta){
+        bicicletas.add(bicicleta);
+        bicicleta.setEstacion(this);
+    }
+    public void removeBicicleta(Bicicleta bicicleta){
+        bicicletas.remove(bicicleta);
+        bicicleta.setEstacion(null);
+    }
 
     @Override
     public final boolean equals(Object o) {

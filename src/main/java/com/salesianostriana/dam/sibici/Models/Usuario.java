@@ -25,14 +25,6 @@ public class Usuario {
     private double pin;
     private double saldo;
 
-    @OneToMany(
-            mappedBy = "usuario",
-            cascade = CascadeType.ALL,
-            orphanRemoval = true
-    )
-    @ToString.Exclude
-    private List<Uso> usos;
-
     @Override
     public final boolean equals(Object o) {
         if (this == o) return true;
